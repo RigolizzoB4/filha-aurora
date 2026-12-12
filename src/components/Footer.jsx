@@ -2,6 +2,23 @@ import React from 'react';
 import { Instagram, Linkedin, Youtube, Facebook, MapPin, Mail, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
+const SOCIAL_LINKS = [
+  { href: 'https://instagram.com/grupob4', label: 'Instagram', Icon: Instagram },
+  { href: 'https://linkedin.com/company/grupob4', label: 'LinkedIn', Icon: Linkedin },
+  { href: 'https://youtube.com/@grupob4', label: 'YouTube', Icon: Youtube },
+  { href: 'https://facebook.com/grupob4', label: 'Facebook', Icon: Facebook },
+];
+
+const SERVICE_LINKS = [
+  { to: '/servicos/home-equity', label: 'Home Equity' },
+  { to: '/servicos/capital-giro', label: 'Capital de Giro' },
+  { to: '/servicos/finep', label: 'FINEP' },
+  { to: '/servicos/bndes', label: 'BNDES' },
+  { to: '/servicos/consorcio', label: 'Consórcio' },
+  { to: '/servicos/cambio', label: 'Câmbio' },
+  { to: '/servicos/capital-investimento', label: 'Capital de Investimento' },
+];
+
 export function Footer() {
   return (
     <footer className="bg-[#1a1a1a] text-white px-6 py-16">
@@ -20,42 +37,18 @@ export function Footer() {
 
           {/* Redes Sociais em linha */}
           <div className="flex gap-4 mb-6">
-            <a
-              href="https://instagram.com/grupob4"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-10 h-10 bg-[#f3ae3e] rounded-full flex items-center justify-center hover:bg-[#e89b2a] transition-colors"
-              aria-label="Instagram"
-            >
-              <Instagram size={20} />
-            </a>
-            <a
-              href="https://linkedin.com/company/grupob4"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-10 h-10 bg-[#f3ae3e] rounded-full flex items-center justify-center hover:bg-[#e89b2a] transition-colors"
-              aria-label="LinkedIn"
-            >
-              <Linkedin size={20} />
-            </a>
-            <a
-              href="https://youtube.com/@grupob4"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-10 h-10 bg-[#f3ae3e] rounded-full flex items-center justify-center hover:bg-[#e89b2a] transition-colors"
-              aria-label="YouTube"
-            >
-              <Youtube size={20} />
-            </a>
-            <a
-              href="https://facebook.com/grupob4"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-10 h-10 bg-[#f3ae3e] rounded-full flex items-center justify-center hover:bg-[#e89b2a] transition-colors"
-              aria-label="Facebook"
-            >
-              <Facebook size={20} />
-            </a>
+            {SOCIAL_LINKS.map(({ href, label, Icon }) => (
+              <a
+                key={href}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-10 h-10 bg-[#f3ae3e] rounded-full flex items-center justify-center hover:bg-[#e89b2a] transition-colors"
+                aria-label={label}
+              >
+                <Icon size={20} />
+              </a>
+            ))}
           </div>
 
           {/* Links rápidos */}
@@ -73,41 +66,13 @@ export function Footer() {
         <div>
           <h3 className="text-xl font-semibold mb-4">Serviços</h3>
           <ul className="space-y-3">
-            <li>
-              <Link to="/servicos/home-equity" className="text-sm text-white/80 hover:text-[#f3ae3e] transition-colors">
-                Home Equity
-              </Link>
-            </li>
-            <li>
-              <Link to="/servicos/capital-giro" className="text-sm text-white/80 hover:text-[#f3ae3e] transition-colors">
-                Capital de Giro
-              </Link>
-            </li>
-            <li>
-              <Link to="/servicos/finep" className="text-sm text-white/80 hover:text-[#f3ae3e] transition-colors">
-                FINEP
-              </Link>
-            </li>
-            <li>
-              <Link to="/servicos/bndes" className="text-sm text-white/80 hover:text-[#f3ae3e] transition-colors">
-                BNDES
-              </Link>
-            </li>
-            <li>
-              <Link to="/servicos/consorcio" className="text-sm text-white/80 hover:text-[#f3ae3e] transition-colors">
-                Consórcio
-              </Link>
-            </li>
-            <li>
-              <Link to="/servicos/cambio" className="text-sm text-white/80 hover:text-[#f3ae3e] transition-colors">
-                Câmbio
-              </Link>
-            </li>
-            <li>
-              <Link to="/servicos/capital-investimento" className="text-sm text-white/80 hover:text-[#f3ae3e] transition-colors">
-                Capital de Investimento
-              </Link>
-            </li>
+            {SERVICE_LINKS.map(({ to, label }) => (
+              <li key={to}>
+                <Link to={to} className="text-sm text-white/80 hover:text-[#f3ae3e] transition-colors">
+                  {label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
 

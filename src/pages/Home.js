@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CheckCircle, Users, Target, ChevronLeft, ChevronRight, Phone, TrendingUp, Search, Eye, Building2, Shield, MonitorSmartphone, MapPin } from 'lucide-react';
+import { CheckCircle, Users, Target, TrendingUp, Search, Eye, Building2, Shield, MonitorSmartphone, MapPin } from 'lucide-react';
 import WhatsAppCard from '../components/WhatsAppCard';
 
 const HeroCarousel = ({ onCTAClick, ctaAnimating }) => {
@@ -27,7 +27,7 @@ const HeroCarousel = ({ onCTAClick, ctaAnimating }) => {
         {slides.map((s, i) => (
           <div key={i} className={`absolute inset-0 transition-opacity duration-700 ease-out ${i === index ? 'opacity-100' : 'opacity-0'}`} aria-hidden={i !== index}>
             <div className="w-full h-full relative">
-              <img src={s.img} alt={s.alt} className={`w-full h-full object-cover`} style={{ objectPosition: s.pos }} />
+              <img src={s.img} alt={s.alt} className="w-full h-full object-cover" style={{ objectPosition: s.pos }} />
               <div className="absolute inset-0 hero-orange-overlay" />
             </div>
           </div>

@@ -1,6 +1,5 @@
 import React from 'react';
-import { Phone, Mail, MapPin } from 'lucide-react';
-import { Instagram, Linkedin, Youtube, Facebook } from 'lucide-react';
+import { Phone, Mail, MapPin, Instagram, Linkedin, Youtube, Facebook } from 'lucide-react';
 
 const Contato = () => {
   return (

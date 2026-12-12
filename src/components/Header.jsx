@@ -233,7 +233,7 @@ const buttonStyle = {
 };
 
 function DropdownLink({ href, children }) {
-  const [hovered, setHovered] = React.useState(false);
+  const [hovered, setHovered] = useState(false);
 
   return (
     <Link
